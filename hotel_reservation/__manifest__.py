@@ -3,7 +3,7 @@
 
 {
     "name": "Hotel Reservation Management",
-    "version": "17.0.1.0.0",
+    "version": "19.0.1.0.0",
     "author": """Odoo Community Association (OCA),
                Serpent Consulting Services Pvt. Ltd.,
                Odoo S.A""",
@@ -27,13 +27,12 @@
         "wizards/hotel_reservation_wizard.xml",
     ],
     "assets": {
-        "web.assets_qweb": [],
         "web.assets_backend": [
             "hotel_reservation/static/src/css/room_summary.css",
             "hotel_reservation/static/src/xml/hotel_room_summary.xml",
             "hotel_reservation/static/src/js/hotel_room_summary.js",
         ],
     },
-    "external_dependencies": {"python": ["dateutil"]},
+    "external_dependencies": {"python": ["python-dateutil"]},
     "installable": True,
 }

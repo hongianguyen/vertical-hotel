@@ -20,7 +20,7 @@ class ProductProduct(models.Model):
         order=None,
     ):
         domain = domain or []
-        context = self._context or {}
+        context = self.env.context or {}
         checkin_date = context.get("checkin_date")
         checkout_date = context.get("checkout_date")
         if isinstance(checkin_date, str):

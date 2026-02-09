@@ -130,7 +130,7 @@ class HotelReservation(models.Model):
         return super().unlink()
 
     def copy(self):
-        ctx = dict(self._context) or {}
+        ctx = dict(self.env.context) or {}
         ctx.update({"duplicate": True})
         return super(HotelReservation, self.with_context(**ctx)).copy()
 
@@ -142,7 +142,7 @@ class HotelReservation(models.Model):
         @param self: object pointer
         @return: raise a warning depending on the validation
         """
-        ctx = dict(self._context) or {}
+        ctx = dict(self.env.context) or {}
         for reservation in self:
             cap = 0
             for rec in reservation.reservation_line:

@@ -45,13 +45,13 @@ class HotelFolio(models.Model):
 
     @api.model
     def _get_checkin_date(self):
-        self._context.get("tz") or self.env.user.partner_id.tz or "UTC"
+        self.env.context.get("tz") or self.env.user.partner_id.tz or "UTC"
         checkin_date = fields.Datetime.context_timestamp(self, fields.Datetime.now())
         return fields.Datetime.to_string(checkin_date)
 
     @api.model
     def _get_checkout_date(self):
-        self._context.get("tz") or self.env.user.partner_id.tz or "UTC"
+        self.env.context.get("tz") or self.env.user.partner_id.tz or "UTC"
         checkout_date = fields.Datetime.context_timestamp(
             self, fields.Datetime.now() + timedelta(days=1)
         )

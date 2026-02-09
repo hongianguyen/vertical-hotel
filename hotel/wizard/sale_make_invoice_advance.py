@@ -24,9 +24,9 @@ class SaleAdvancePaymentInv(models.TransientModel):
     def create_invoices(self):
         ctx = self.env.context.copy()
 
-        if self._context.get("active_model") == "hotel.folio":
+        if self.env.context.get("active_model") == "hotel.folio":
             HotelFolio = self.env["hotel.folio"]
-            folio = HotelFolio.browse(self._context.get("active_ids", []))
+            folio = HotelFolio.browse(self.env.context.get("active_ids", []))
             self.sale_order_ids = folio.order_id.ids
             folio.room_line_ids.mapped("product_id").write({"isroom": True})
             ctx.update(

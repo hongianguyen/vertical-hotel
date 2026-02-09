@@ -75,11 +75,11 @@ class QuickRoomReservation(models.TransientModel):
         @return: A dictionary which of fields with values.
         """
         res = super().default_get(fields)
-        keys = self._context.keys()
+        keys = self.env.context.keys()
         if "date" in keys:
-            res.update({"check_in": self._context["date"]})
+            res.update({"check_in": self.env.context["date"]})
         if "room_id" in keys:
-            roomid = self._context["room_id"]
+            roomid = self.env.context["room_id"]
             res.update({"room_id": int(roomid)})
         return res
 

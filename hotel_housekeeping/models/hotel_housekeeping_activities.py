@@ -46,8 +46,8 @@ class HotelHousekeepingActivities(models.Model):
         @return: A dictionary which of fields with values.
         """
         res = super().default_get(fields)
-        if self._context.get("room_id", False):
-            res.update({"room_id": self._context["room_id"]})
-        if self._context.get("today_date", False):
-            res.update({"today_date": self._context["today_date"]})
+        if self.env.context.get("room_id", False):
+            res.update({"room_id": self.env.context["room_id"]})
+        if self.env.context.get("today_date", False):
+            res.update({"today_date": self.env.context["today_date"]})
         return res

@@ -13,7 +13,7 @@ class AccountMove(models.Model):
         to link the account move with a hotel folio.
         """
         res = super().create(vals)
-        if self._context.get("folio_id"):
-            folio = self.env["hotel.folio"].browse(self._context["folio_id"])
+        if self.env.context.get("folio_id"):
+            folio = self.env["hotel.folio"].browse(self.env.context["folio_id"])
             folio.write({"hotel_invoice_id": res.id, "invoice_status": "invoiced"})
         return res

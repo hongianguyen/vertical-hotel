@@ -110,7 +110,7 @@ class RoomReservationSummary(models.Model):
         resource_id = self.env.ref("hotel_reservation.view_hotel_reservation_form").id
         return {
             "name": _("Reconcile Write-Off"),
-            "context": self._context,
+            "context": self.env.context,
             "view_type": "form",
             "view_mode": "form",
             "res_model": "hotel.reservation",
@@ -136,8 +136,8 @@ class RoomReservationSummary(models.Model):
         if self.date_from and self.date_to:
             if self.date_from > self.date_to:
                 raise UserError(_("Checkout date should be greater than Checkin date."))
-            if self._context.get("tz", False):
-                timezone = pytz.timezone(self._context.get("tz", False))
+            if self.env.context.get("tz", False):
+                timezone = pytz.timezone(self.env.context.get("tz", False))
             else:
                 timezone = pytz.timezone("UTC")
             d_frm_obj = (
@@ -225,7 +225,7 @@ class RoomReservationSummary(models.Model):
                                         if ci and co and rm and st:
                                             count += 1
                                     if count - dur.days == 0:
-                                        c_id1 = user_obj.browse(self._uid)
+                                        c_id1 = user_obj.browse(self.env.uid)
                                         c_id = c_id1.company_id
                                         con_add = 0
                                         amin = 0.0

@@ -3,15 +3,12 @@
 import {TextField} from "@web/views/fields/text/text_field";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
-import {useState} from "@odoo/owl";
-var FormView = require("web.FormView"); // eslint-disable-line no-undef
-var py = window.py;
-const {onWillUpdateProps} = owl;
+import {onWillUpdateProps, useState} from "@odoo/owl";
+import {py} from "@web/core/py_js/py";
 
 export class MyWidget extends TextField {
     setup() {
         super.setup();
-        console.log(this);
         this.actionService = useService("action");
         this.state = useState({
             date_to: false,
@@ -23,7 +20,6 @@ export class MyWidget extends TextField {
         onWillUpdateProps(() => {
             this.state.summary_header = py.eval(this.props.record.data.summary_header);
             this.state.room_summary = py.eval(this.props.record.data.room_summary);
-            console.log(FormView.ReinitializeWidgetMixin);
         });
     }
     resize() {
